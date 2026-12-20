@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   verify:
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, cuttlefish, isolated, linux]
     timeout-minutes: 15
     env:
       CI: 'true'
@@ -52,7 +52,7 @@ jobs:
   build-push:
     needs: verify
     if: github.event_name == 'push' && github.ref == 'refs/heads/master' && needs.verify.result == 'success'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, cuttlefish, isolated, linux]
     permissions:
       contents: read
       packages: write
